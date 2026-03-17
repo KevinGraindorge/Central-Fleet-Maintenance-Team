@@ -1,0 +1,56 @@
+
+<!doctype html>
+<html lang='fr'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Central Fleet Maintenance Team – Map</title>
+<link rel='stylesheet' href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css' integrity='sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=' crossorigin=''>
+<style>
+  html, body, #map { height:100%; margin:0; }
+  .legend { background:#fff; padding:8px 10px; border-radius:4px; line-height:1.4; box-shadow:0 0 8px rgba(0,0,0,.15); }
+  .legend-item { display:flex; align-items:center; gap:6px; margin:4px 0; }
+  .swatch { width:12px; height:12px; border-radius:2px; display:inline-block; }
+  .leaflet-control-layers label { font-size: 13px; }
+</style>
+</head>
+<body>
+<div id='map'></div>
+<script src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js' integrity='sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' crossorigin=''></script>
+<script>
+  const data = [{"region": "UK / IE", "country": "United Kingdom", "fleet_admin": "Angus Lam", "fleet_specialist": "Helen Moralee", "manager": "Kevin Graindorge", "lat": 55.3781, "lon": -3.436, "color": "#1f77b4"}, {"region": "UK / IE", "country": "Ireland", "fleet_admin": "Angus Lam", "fleet_specialist": "Helen Moralee", "manager": "Kevin Graindorge", "lat": 53.1424, "lon": -7.6921, "color": "#1f77b4"}, {"region": "Northern Europe", "country": "Denmark", "fleet_admin": "Lily-Bo Brown", "fleet_specialist": "Helen Moralee", "manager": "Kevin Graindorge", "lat": 56.2639, "lon": 9.5018, "color": "#2ca02c"}, {"region": "Northern Europe", "country": "Finland", "fleet_admin": "Lily-Bo Brown", "fleet_specialist": "Helen Moralee", "manager": "Kevin Graindorge", "lat": 61.9241, "lon": 25.7482, "color": "#2ca02c"}, {"region": "Northern Europe", "country": "Lithuania", "fleet_admin": "Lily-Bo Brown", "fleet_specialist": "Helen Moralee", "manager": "Kevin Graindorge", "lat": 55.1694, "lon": 23.8813, "color": "#2ca02c"}, {"region": "Northern Europe", "country": "Latvia", "fleet_admin": "Lily-Bo Brown", "fleet_specialist": "Helen Moralee", "manager": "Kevin Graindorge", "lat": 56.8796, "lon": 24.6032, "color": "#2ca02c"}, {"region": "Northern Europe", "country": "Norway", "fleet_admin": "Lily-Bo Brown", "fleet_specialist": "Helen Moralee", "manager": "Kevin Graindorge", "lat": 60.472, "lon": 8.4689, "color": "#2ca02c"}, {"region": "Northern Europe", "country": "Estonia", "fleet_admin": "Lily-Bo Brown", "fleet_specialist": "Helen Moralee", "manager": "Kevin Graindorge", "lat": 58.5953, "lon": 25.0136, "color": "#2ca02c"}, {"region": "Northern Europe", "country": "Sweden", "fleet_admin": "Lily-Bo Brown", "fleet_specialist": "Helen Moralee", "manager": "Kevin Graindorge", "lat": 60.1282, "lon": 18.6435, "color": "#2ca02c"}, {"region": "Southern Europe", "country": "Spain", "fleet_admin": "Irene Paganini", "fleet_specialist": "Cristiano Necchi", "manager": "Kevin Graindorge", "lat": 40.4637, "lon": -3.7492, "color": "#d62728"}, {"region": "Southern Europe", "country": "Portugal", "fleet_admin": "Irene Paganini", "fleet_specialist": "Cristiano Necchi", "manager": "Kevin Graindorge", "lat": 39.3999, "lon": -8.2245, "color": "#d62728"}, {"region": "Southern Europe", "country": "Italy", "fleet_admin": "Irene Paganini", "fleet_specialist": "Cristiano Necchi", "manager": "Kevin Graindorge", "lat": 41.8719, "lon": 12.5674, "color": "#d62728"}, {"region": "Balkans", "country": "Romania", "fleet_admin": "Admin RO", "fleet_specialist": "Cristiano Necchi", "manager": "Kevin Graindorge", "lat": 45.9432, "lon": 24.9668, "color": "#9467bd"}, {"region": "Balkans", "country": "Bulgaria", "fleet_admin": "Admin RO", "fleet_specialist": "Cristiano Necchi", "manager": "Kevin Graindorge", "lat": 42.7339, "lon": 25.4858, "color": "#9467bd"}, {"region": "Balkans", "country": "Turkey", "fleet_admin": "Admin RO", "fleet_specialist": "Cristiano Necchi", "manager": "Kevin Graindorge", "lat": 38.9637, "lon": 35.2433, "color": "#9467bd"}, {"region": "Balkans", "country": "Cyprus", "fleet_admin": "Admin RO", "fleet_specialist": "Cristiano Necchi", "manager": "Kevin Graindorge", "lat": 35.1264, "lon": 33.4299, "color": "#9467bd"}, {"region": "Balkans", "country": "Greece", "fleet_admin": "Admin RO", "fleet_specialist": "Cristiano Necchi", "manager": "Kevin Graindorge", "lat": 39.0742, "lon": 21.8243, "color": "#9467bd"}, {"region": "East Mediterranean", "country": "Israël", "fleet_admin": "Admin RO", "fleet_specialist": "Cristiano Necchi", "manager": "Kevin Graindorge", "lat": 31.0461, "lon": 34.8516, "color": "#8c564b"}, {"region": "Eastern Europe", "country": "Austria", "fleet_admin": "Admin RO", "fleet_specialist": "Fleet Specialist BNL", "manager": "Kevin Graindorge", "lat": 47.5162, "lon": 14.5501, "color": "#e377c2"}, {"region": "Eastern Europe", "country": "Czech Republic", "fleet_admin": "Admin RO", "fleet_specialist": "Fleet Specialist BNL", "manager": "Kevin Graindorge", "lat": 49.8175, "lon": 15.473, "color": "#e377c2"}, {"region": "Eastern Europe", "country": "Hungary", "fleet_admin": "Admin RO", "fleet_specialist": "Fleet Specialist BNL", "manager": "Kevin Graindorge", "lat": 47.1625, "lon": 19.5033, "color": "#e377c2"}, {"region": "Eastern Europe", "country": "Poland", "fleet_admin": "Admin RO", "fleet_specialist": "Fleet Specialist BNL", "manager": "Kevin Graindorge", "lat": 51.9194, "lon": 19.1451, "color": "#e377c2"}, {"region": "Eastern Europe", "country": "Slovakia", "fleet_admin": "Admin RO", "fleet_specialist": "Fleet Specialist BNL", "manager": "Kevin Graindorge", "lat": 48.669, "lon": 19.699, "color": "#e377c2"}, {"region": "Eastern Europe", "country": "Slovenia", "fleet_admin": "Admin RO", "fleet_specialist": "Fleet Specialist BNL", "manager": "Kevin Graindorge", "lat": 46.1512, "lon": 14.9955, "color": "#e377c2"}, {"region": "Eastern Europe", "country": "Russia", "fleet_admin": "Admin RO", "fleet_specialist": "Fleet Specialist BNL", "manager": "Kevin Graindorge", "lat": 61.524, "lon": 105.3188, "color": "#e377c2"}, {"region": "Eastern Europe", "country": "Ukraine", "fleet_admin": "Admin RO", "fleet_specialist": "Fleet Specialist BNL", "manager": "Kevin Graindorge", "lat": 48.3794, "lon": 31.1656, "color": "#e377c2"}, {"region": "Benelux", "country": "Belgium", "fleet_admin": "Irene Paganini", "fleet_specialist": "Fleet Specialist BNL", "manager": "Kevin Graindorge", "lat": 50.5039, "lon": 4.4699, "color": "#ff7f0e"}, {"region": "Benelux", "country": "Netherlands", "fleet_admin": "Irene Paganini", "fleet_specialist": "Fleet Specialist BNL", "manager": "Kevin Graindorge", "lat": 52.1326, "lon": 5.2913, "color": "#ff7f0e"}, {"region": "Benelux", "country": "Luxembourg", "fleet_admin": "Irene Paganini", "fleet_specialist": "Fleet Specialist BNL", "manager": "Kevin Graindorge", "lat": 49.8153, "lon": 6.1296, "color": "#ff7f0e"}];
+  const legendItems = [{"region": "UK / IE", "color": "#1f77b4"}, {"region": "Northern Europe", "color": "#2ca02c"}, {"region": "Southern Europe", "color": "#d62728"}, {"region": "Balkans", "color": "#9467bd"}, {"region": "East Mediterranean", "color": "#8c564b"}, {"region": "Eastern Europe", "color": "#e377c2"}, {"region": "Benelux", "color": "#ff7f0e"}];
+  const map = L.map('map').setView([49.1781724137931, 19.202379310344828], 4);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap contributeurs' }).addTo(map);
+
+  const layersByRegion = {};
+  function getLayer(region) {
+    if (!layersByRegion[region]) layersByRegion[region] = L.layerGroup();
+    return layersByRegion[region];
+  }
+  data.forEach(r => {
+    const popupHtml = `
+      <div style='font-size:14px'>
+        <div><span style='color:#555'>Région</span>: <strong>${r.region || 'N/A'}</strong></div>
+        <div><span style='color:#555'>Pays</span>: <strong>${r.country}</strong></div>
+        <div><span style='color:#555'>Fleet Admin</span>: ${r.fleet_admin || '—'}</div>
+        <div><span style='color:#555'>Fleet Specialist</span>: ${r.fleet_specialist || '—'}</div>
+        <div><span style='color:#555'>Manager</span>: <strong>${r.manager || '—'}</strong></div>
+      </div>`;
+    L.circleMarker([r.lat, r.lon], { radius:7, color:r.color, fillColor:r.color, fillOpacity:0.8, weight:1 }).bindPopup(popupHtml).addTo(getLayer(r.region || 'Autres'));
+  });
+
+  const overlays = {};
+  Object.entries(layersByRegion).forEach(([region, layer]) => { layer.addTo(map); overlays[region] = layer; });
+  L.control.layers(null, overlays, { collapsed:false }).addTo(map);
+
+  const legend = L.control({ position:'bottomleft' });
+  legend.onAdd = function() {
+    const div = L.DomUtil.create('div', 'legend');
+    div.innerHTML = '<b>Régions</b>' + legendItems.map(it => `<div class="legend-item"><span class="swatch" style="background:${it.color}"></span> ${it.region}</div>`).join('');
+    return div;
+  };
+  legend.addTo(map);
+</script>
+</body>
+</html>
